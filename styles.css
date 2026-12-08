@@ -238,5 +238,28 @@ button:focus-visible{
     text-shadow: none;
 }
 
+.quizCard::before{
+    content: "PAPER STREET SOAP CO.";
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    font: 15px 'Special Elite', 'Courier New', monospace;
+    letter-spacing: 5px;
+    color: var(--amber);
+    opacity: 0.7;
+}
 
+@font-face {
+    font-family: 'Fight This';
+    src: local('Fight This'), url('fightthis.ttf');
+}
 
+.questionBody, .quizPopup h2{
+    font-family: 'Fight This', 'Rubik Dirt', Impact, sans-serif;
+    font-weight: 400;
+}
+
+.questionBody{
+    font-size: 30px;
+}
