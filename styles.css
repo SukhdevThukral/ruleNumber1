@@ -1,0 +1,119 @@
+:root{
+    --black: #0c0e10;
+    --charcoal: #171a1d;
+    --teal: #1b2d2d;
+    --blue: #121c2b;
+    --line-teal: #34504e;
+    --amber: #c8913f;
+    --red: #8e2f2a;
+    --pink: #b9808d;
+    --cream: #ddd6c8;
+}
+
+*{
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+body{
+    height: 800px;
+    height: 100dvh;
+
+    overflow: hidden;
+    background: var(--black);
+
+    font-family: 'Baloo 2', system-ui, sans-serif;
+}
+
+.quizCard{
+    --line: rgba(255,255,255,0.025);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 850px;
+    height: 450px;
+    overflow: hidden;
+    border: 5px solid var(--charcoal);
+    border-radius: 25px;
+    box-shadow: 0 0 0 1px var(--line-teal), 0 14px 40px  rgba(0,0,0,0.6);
+    background: radial-gradient(rgba(255,255,255,0.04) 0.7px, transparent 1px) 0 0 / 5px 5px,
+    radial-gradient(600px 100px at 50% 460px, var(--blue) 98%, var(--amber) 99%, transparent 100%),
+    radial-gradient(360px 250px at 50% 0, rgba(200,145,63,0.15),  transparent), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 48px 12px,
+    conic-gradient(at 1px 50%, transparent 75%, var(--line) 0) 0 0 / 48px 24px, conic-gradient(at 1px 50%, transparent 75%, var(--line) 0) 24px 12px / 48px 25px,
+
+    radial-gradient(560px 350px at 50% 400px, var(--teal), #151f22 100%, transparent), var(--black)
+}
+
+button{
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible{
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+.pauseBTN {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    z-index: 3;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid var(--line-teal);
+    border-radius: 50%;
+    background: var(--charcoal);
+    box-shadow: none;
+}
+
+.pauseBTN span{
+    width: 4px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--amber);
+}
+
+.questionCounts{
+    position: absolute;
+    top: 35px;
+    width: 100%;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--pink);
+}
+
+.questionBody{
+    position: absolute;
+    top: 75px;
+    left: 90px;
+    right: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 35px;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-shadow: none;
+}
+
+.answerGrid{
+    position: absolute;
+    left: 175px;
+    top: 185px;
+    display: grid;
+    grid-template-columns: 235px 235px;
+    gap: 12px;
+}
+
