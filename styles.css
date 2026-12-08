@@ -117,3 +117,126 @@ button:focus-visible{
     gap: 12px;
 }
 
+.options{
+    height: 45px;
+    border: 1px solid var(--line-teal);
+    border-radius: 999px;
+    background: var(--charcoal);
+    color: var(--cream);
+    box-shadow: 0 3px 0 #07090a;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: transform  .1s, box-shadow .1s;
+}
+
+.options:not(:disabled):hover{
+    transform: translateY(3px);
+    box-shadow: none;
+    background: var(--charcoal);
+    color: var(--amber);
+    border-color: var(--amber);
+}
+
+.options:disabled{
+    cursor: default;
+}
+
+.options.isCorrect{
+    background: #2c5a4c;
+    border-color: #5d9a83;
+    color: #fff;
+}
+
+.options.isWrong{
+    background: var(--red);
+    border-color: #b9544d;
+    color: #fff;
+}
+
+.quizPopup{
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: rgba(10, 13, 15, .95);
+    color: var(--cream);
+}
+
+.quizPopup[hidden]{
+    display: none;
+}
+
+.quizPopup h2{
+    font-size: 35px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.quizPopup .options{
+    width: 235px;
+}
+
+.questionBody{
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 45px;
+    letter-spacing: 1px;
+}
+
+.questionCounts{
+    font-family: 'Special Elite', 'Courier', monospace;
+    font-size: 15px;
+}
+
+.options{
+    position: relative;
+    border: 0;
+    border-radius: 15px;
+    background: linear-gradient(#e2a0ad, #c97888);
+    color: #4d1f2b;
+    font-family: 'Anton', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+    box-shadow: 
+        inset 0 2px 3px rgba(255,255,255,0.45),
+        inset 0 -3px 6px rgba(77, 30, 45, 0.35),
+        0 5px 0 #74394a,
+        0 11px 18px rgba(0,0,0,0.5);
+}
+
+.options {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(75, 30, 45, 0.3);
+    border-radius: 10px;
+}
+
+.options:not(:disabled):hover{
+    background: linear-gradient(#efb3bf, #d98696);
+    color: #4d1f2b;
+    transform: translateY(5px);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.5), 0 2px 0 #74394a;
+}
+
+.options.isCorrect{
+    background: #2f6b58;
+    color: var(--cream);
+    text-shadow: none;
+}
+
+.options.isWrong{
+    background: #9c2c26;
+    color: var(--cream);
+    text-shadow: none;
+}
+
+
+
