@@ -76,6 +76,80 @@ function loadQuestion(){
 
     for (let i=0; i< q.options.length; i++){
         const button = document.createElement("button");
-        button.className = "options"
+        button.className = "options";
+        button.textContent = q.options[i];
+        button.addEventListener("click", function(){
+            checkAnswer(i);
+        });
+        answerGrid.appendChild(button);
     }
 }
+
+function checkAnswer(selected){
+    const correct = questions[currentQuestion].answer;
+    const buttons = answerGrid.querySelectorAll("button");
+
+    buttons.forEach(function (button){
+        button.disabled = true;
+    });
+
+    buttons[correct].classList.add("isCorrect");
+
+    if(selected === correct){
+        score++;
+    } else{
+        buttons[selected].classList.add("isWrong");
+    }
+
+
+    waitingForNext = true;
+    nextTimer = setTimeout(nextQuestion, 1100);
+}
+
+function nextQuestion(){
+    waitingForNext = false;
+    currentQuestion++;
+
+    if(currentQuestion < questions.length){
+        loadQuestion();
+    } else{
+        gameOver = true;
+        showPopup("you got "+ score + " / " + questions.length, "Play again");
+    }
+}
+
+function showPopup(title, buttonText){
+    popupHeading.textContent = title;
+    popupButton.textContent = buttonText;
+    quizPopup.hidden = false;
+}
+
+pauseButton.addEventListener("click", function() {
+    if (gameOver) return;
+
+    clearTimeout(nextTimer);
+    showPopup("Paused", "Resume");
+});
+
+popupButton.addEventListener("click", function(){
+    quizPopup.hidden = true;
+
+    if (gameOver){
+        currentQuestion = 0;
+        score = 0;
+        gameOver = 0;
+        loadQuestion();
+    } else if (waitingForNext){
+        nextQuestion();
+    }
+});
+
+function resizeGame() {
+    const scale = Math.min(window.innerWidth / 870, window.innerHeight/480);
+    quizCard.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+}
+
+window.addEventListener("resize", resizeGame);
+
+resizeGame();
+loadQuestion();
