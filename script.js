@@ -146,7 +146,7 @@ popupButton.addEventListener("click", function(){
 
 function resizeGame() {
     const scale = Math.min(window.innerWidth / 870, window.innerHeight/480);
-    quizCard.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+    quizCard.style.transform = "scale(" + scale + ")";
 }
 
 window.addEventListener("resize", resizeGame);
