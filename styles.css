@@ -112,49 +112,59 @@ button:focus-visible{
 
 .answerGrid{
     position: absolute;
-    left: 175px;
-    top: 185px;
+    left: 24px;
+    right: 24px;
+    top: 210px;
     display: grid;
-    grid-template-columns: 235px 235px;
-    gap: 12px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
 }
 
 .options{
     position: relative;
+    isolation: isolate;
     height: 45px;
     border: 0;
-    border-radius: 15px;
-    background: url('soap.png') center / cover no-repeat;
+    background:none;
+    box-shadow: none;
     color: #4d1f2b;
-    box-shadow: 0 3px 0 #07090a;
+    font-family: 'Anton', Impact, sans-serif;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 400;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    transition: transform  .1s, box-shadow .1s;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: transform  .1s;
+    --soap-ratio: 1.43;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--soap-ratio);
+    padding: 0 12%;
 }
 
 .options:not(:disabled):hover{
-    transform: translateY(3px);
-    box-shadow: none;
-    background: var(--charcoal);
-    color: var(--amber);
-    border-color: var(--amber);
+    transform: translateY(4px);
+}
+
+.options:not(:disabled):hover:before{
+    filter: brightness(1.1) drop-shadow(0 1px 0 #74394a) drop-shadow(0 4px 6px rgba(0,0,0,.5));
 }
 
 .options:disabled{
     cursor: default;
 }
 
-.options.isCorrect{
-    background: #2c5a4c;
-    border-color: #5d9a83;
-    color: #fff;
+.options.isCorrect, .options.options.isWrong{
+    color: var(--cream);
+    text-shadow: none;
 }
 
-.options.isWrong{
-    background: var(--red);
-    border-color: #b9544d;
-    color: #fff;
+.options.isCorrect::before{
+    filter: hue-rotate(170deg) saturate(.8) drop-shadow(0 5px 0 #1d4639) drop-shadow(0 11px 12px rgba(0,0,0,.5));
+}
+
+.options.isWrong::before{
+    filter: hue-rotate(30deg) saturate(1.6) brightness(.7) drop-shadow(0 5px #5a1a17) drop-shadow(0 11px 12px rgba(0,0,0,.5));
 }
 
 .quizPopup{
@@ -181,7 +191,7 @@ button:focus-visible{
 }
 
 .quizPopup .options{
-    width: 235px;
+    width: 180px;
 }
 
 .questionBody{
@@ -217,16 +227,19 @@ button:focus-visible{
     content: "";
     position: absolute;
     inset: 5px;
-    border: 1px solid rgba(75, 30, 45, 0.3);
-    border-radius: 10px;
 }
 
-.options:not(:disabled):hover{
-    background: linear-gradient(#efb3bf, #d98696);
-    color: #4d1f2b;
-    transform: translateY(5px);
-    box-shadow: inset 0 2px 3px rgba(255,255,255,0.5), 0 2px 0 #74394a;
+.options::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url(soap.png) center / contain no-repeat;
+    filter: drop-shadow(0 5px 0 #74394a) drop-shadow(0 11px 12px rgba(0,0,0,.5));
+    transition: filter .1s;
 }
+
 
 .options.isCorrect{
     background: #2f6b58;
