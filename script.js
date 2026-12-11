@@ -106,6 +106,7 @@ function checkAnswer(selected){
     nextTimer = setTimeout(nextQuestion, 1100);
 }
 
+
 function nextQuestion(){
     waitingForNext = false;
     currentQuestion++;
@@ -124,11 +125,32 @@ function showPopup(title, buttonText){
     quizPopup.hidden = false;
 }
 
-pauseButton.addEventListener("click", function() {
-    if (gameOver) return;
+function setPaused(state){
+    pauseButton.classList.toggle("isPaused", state);
+    pauseButton.setAttribute("aria-label", state ? "RESUME" : "PAUSE");
+}
 
-    clearTimeout(nextTimer);
-    showPopup("Paused", "Resume");
+function resumingGame(){
+    quizPopup.hidden = true;
+    setPaused(false);
+
+    if (waitingForNext){
+        nextQuestion();
+    }
+}
+
+pauseButton.addEventListener("click", function() {
+    if (gameOver){
+        return;
+    }
+
+    if (quizPopup.hidden){
+        clearTimeout(nextTimer);
+        setPaused(true);
+        showPopup("PAUSED", "RESUME")
+    } else {
+        resumingGame();
+    }
 });
 
 popupButton.addEventListener("click", function(){
