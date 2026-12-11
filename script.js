@@ -46,7 +46,7 @@ const questions=[
     },
     {
         question: "Who directed Fight Club?",
-        options: ["Christopher Nolan", "Quentin Tarantine", "David Fincher", "Danny Boyle"],
+        options: ["Christopher Nolan", "Quentin Tarantino", "David Fincher", "Danny Boyle"],
         answer:2,
     }
 ];
@@ -57,6 +57,7 @@ const questionText = document.getElementById("questionBody");
 const answerGrid = document.getElementById("answerGrid");
 const quizPopup = document.getElementById("quizPopup");
 const popupHeading = document.getElementById("popupTitle");
+const popupSub = document.getElementById("popupSub");
 const popupButton = document.getElementById("popupBTN");
 const pauseButton = document.getElementById("pauseBTN");
 
@@ -65,6 +66,22 @@ let score = 0;
 let nextTimer = null;
 let waitingForNext = false;
 let gameOver = false;
+
+const results = [
+    {min:1.0, name: "Tyler Durden", line:"you wrote the rules and you know them by heart"},
+    {min: 0.8, name: "The Narrator", line: "you paid attention but you still need some sleep"},
+    {min:0.6, name: "Marla Singer", line: "you turn up everywhere and you know more than you let on"},
+    {min:0.4, name:"Bob", line:"a good heart, a decent memory, and a hug is probably on offer"},
+    {min:0.2, name: "a space monkey", line: "youve been following along, but you are unaware of the plan"},
+    {min: 0,  name:"the narrator's boss", line: "did you even watch it?  or are you just larping"}
+];
+
+function getResult(){
+    const ratio = score / questions.length;
+    return results.find(function(r){
+        return ratio >= r.min;
+    });
+}
 
 function loadQuestion(){
     const q = questions[currentQuestion];
@@ -103,6 +120,7 @@ function checkAnswer(selected){
 
 
     waitingForNext = true;
+    clearTimeout(nextTimer);
     nextTimer = setTimeout(nextQuestion, 1100);
 }
 
@@ -115,12 +133,15 @@ function nextQuestion(){
         loadQuestion();
     } else{
         gameOver = true;
-        showPopup("you got "+ score + " / " + questions.length, "Play again");
+        const r = getResult();
+        showPopup("You are "+ r.name, "Play again", score + " / " + questions.length + " - " + r.line);
     }
 }
 
-function showPopup(title, buttonText){
+function showPopup(title, buttonText, sub){
     popupHeading.textContent = title;
+    popupSub.textContent = sub || "";
+    popupSub.hidden = !sub;
     popupButton.textContent = buttonText;
     quizPopup.hidden = false;
 }
@@ -139,6 +160,17 @@ function resumingGame(){
     }
 }
 
+function restartGame(){
+    clearTimeout(nextTimer);
+    quizPopup.hidden = true;
+    currentQuestion = 0;
+    score = 0;
+    gameOver = false;
+    waitingForNext = false;
+    setPaused(false);
+    loadQuestion();
+}
+
 pauseButton.addEventListener("click", function() {
     if (gameOver){
         return;
@@ -154,15 +186,11 @@ pauseButton.addEventListener("click", function() {
 });
 
 popupButton.addEventListener("click", function(){
-    quizPopup.hidden = true;
 
     if (gameOver){
-        currentQuestion = 0;
-        score = 0;
-        gameOver = 0;
-        loadQuestion();
-    } else if (waitingForNext){
-        nextQuestion();
+        restartGame();
+    } else{
+        resumingGame();
     }
 });
 
