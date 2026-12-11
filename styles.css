@@ -74,6 +74,22 @@ button:focus-visible{
     box-shadow: none;
 }
 
+.pauseBTN.isPaused span:last-child{
+    display: none;
+}
+
+
+.pauseBTN.isPaused span:first-child{
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border-radius: 0;
+    background: none;
+    border-left: 12px solid var(--amber);
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+}
+
 .pauseBTN span{
     width: 4px;
     height: 15px;
@@ -180,6 +196,15 @@ button:focus-visible{
     color: var(--cream);
 }
 
+.quizPopup p{
+    max-width: 520px;
+    text-align: center;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--pink);
+}
+
 .quizPopup[hidden]{
     display: none;
 }
@@ -192,6 +217,10 @@ button:focus-visible{
 
 .quizPopup .options{
     width: 180px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .questionBody{
@@ -210,6 +239,10 @@ button:focus-visible{
 .options{
     position: relative;
     border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     border-radius: 15px;
     color: #4d1f2b;
     font-family: 'Anton', Impact, sans-serif;
